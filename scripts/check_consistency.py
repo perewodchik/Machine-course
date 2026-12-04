@@ -181,7 +181,7 @@ for m in re.finditer(r"^### (S\d\.(?:\d\d|L[A-Z0-9]))\..*?(?=^### |^## |\Z)", pl
             err(f"{tid}: зависимость {d} не существует")
         elif order[d] >= order[tid]:
             err(f"{tid}: зависимость {d} идёт позже")
-    if not re.search(r"\*\*Статус:\*\* \[[ x~!u]\]", body):
+    if not re.search(r"\*\*Статус:\*\* \[[ x~!u-]\]", body):
         err(f"{tid}: нет статуса")
     ctx = re.search(r"\*\*Контекст[^:]*:\*\* ([^\n]*)", body)
     if ctx:
