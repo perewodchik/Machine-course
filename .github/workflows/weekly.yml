@@ -20,8 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+      # pyodide не поднимаем: его версия закреплена в src/python/version.ts и путях /py/<версия>/,
+      # обновление — отдельная ручная задача (ядро, пакеты, sha256 по pyodide-lock.json)
       - name: Поднять зависимости до последних минорных
-        run: npx --yes npm-check-updates@23.1.0 --upgrade --target minor
+        run: npx --yes npm-check-updates@23.1.0 --upgrade --target minor --reject pyodide
       - run: npm install --no-audit --no-fund
       - run: npm run lint
       - run: npm run check

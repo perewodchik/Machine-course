@@ -77,6 +77,6 @@ test("блоки и «Опирается на»", async ({ page }) => {
   await expect(page.locator(".note--teacher")).toBeVisible();
   const prereqs = page.locator(".prereqs");
   await expect(prereqs.getByRole("checkbox")).toHaveCount(4);
-  await expect(prereqs).toContainText("Основы машинного обучения, 2.3");
+  await expect(prereqs).toContainText("Основы ML, 2.3");
   await expect(prereqs.getByRole("checkbox", { name: "Знаю: II.5 Выпуклость" })).toBeVisible();
 });

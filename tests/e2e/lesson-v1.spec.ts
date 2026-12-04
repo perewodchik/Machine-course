@@ -15,7 +15,7 @@ test("шапка: заметка CS229 и вводный абзац до стр�
   // lead и meta стоят раньше «Опирается на» (DOCUMENT_POSITION_FOLLOWING = 4)
   expect(order.slice(0, 2)).toEqual([4, 4]);
   await expect(page.locator(".article").getByText(/Linear regression → Probabilistic interpretation/)).toBeVisible();
-  await expect(page.locator(".lesson-meta")).toContainText("Около 50");
+  await expect(page.locator(".lesson-meta")).toContainText("Около 125 минут");
 });
 
 test("в каждом разделе урока есть действие ученика", async ({ page }) => {
