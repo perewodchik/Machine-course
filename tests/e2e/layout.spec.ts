@@ -141,33 +141,13 @@ test.describe("оглавление", () => {
 });
 
 test.describe("тема", () => {
-  test("тема из localStorage стоит до отрисовки страницы", async ({ page }) => {
-    await setMode(page, { theme: "dark" });
-    // фиксируем тему в момент, когда парсер дошёл до <body>: раньше этого ничего не рисуется
-    await page.addInitScript(() => {
-      new MutationObserver((_, observer) => {
-        if (!document.body) return;
-        document.documentElement.setAttribute("data-theme-at-body", document.documentElement.dataset.theme ?? "none");
-        observer.disconnect();
-      }).observe(document, { childList: true, subtree: true });
-    });
-    await page.goto(layoutPages.demo);
-    await expect(page.locator("html")).toHaveAttribute("data-theme-at-body", "dark");
-  });
-
-  test("переключатель меняет тему и запоминает её", async ({ page }) => {
+  test("следует системной настройке, кнопки темы нет", async ({ page }) => {
+    const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     await page.emulateMedia({ colorScheme: "light" });
     await page.goto(layoutPages.course);
-    const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     const light = await bg();
-    const toggle = page.getByRole("button", { name: "Тёмная тема" });
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
-    await toggle.click();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
-    expect(await bg()).not.toBe(light);
-    await page.reload();
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("[data-theme-toggle]")).toHaveCount(0);
+    await page.emulateMedia({ colorScheme: "dark" });
     expect(await bg()).not.toBe(light);
   });
 });

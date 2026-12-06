@@ -117,10 +117,10 @@ export const layoutPages = {
   concept: "/concepts/la.dot-product/",
 } as const;
 
-/** Ставит тему и поля в localStorage до загрузки страницы — как их оставил бы ученик. */
+/** Тема — системная (как у ученика в настройках ОС), поля — в localStorage до загрузки страницы. */
 export async function setMode(page: Page, mode: { theme?: Theme; margins?: Margins }): Promise<void> {
+  if (mode.theme) await page.emulateMedia({ colorScheme: mode.theme });
   await page.addInitScript((m) => {
-    if (m.theme) localStorage.setItem("theme", m.theme);
     if (m.margins) localStorage.setItem("margins", m.margins);
   }, mode);
 }
