@@ -4,8 +4,7 @@
  *
  * Правила:
  * - компоненты используют только эти переменные, сырые hex запрещены (stylelint);
- * - тёмная тема задана дважды: для системной настройки и для переключателя
- *   (data-theme), значения в двух блоках должны совпадать;
+ * - тема только системная (prefers-color-scheme), переключателя на сайте нет;
  * - контраст каждого текстового цвета посчитан и указан в комментарии
  *   (WCAG, относительно --paper);
  * - цвета ручек (интерфейс) и символов (математика) не пересекаются:
@@ -117,7 +116,7 @@
 
 /* Тёмная тема «Грифельная доска»: графит с зеленцой и меловой текст, подобрана отдельно */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root {
     color-scheme: dark;
     --paper: #111919;
     --paper-2: #0c1313;
@@ -143,30 +142,6 @@
   }
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #111919;
-  --paper-2: #0c1313;
-  --surface: #172020;
-  --grid: #253030;
-  --ink: #ecebe5;
-  --ink-2: #c5c4bd;
-  --ink-3: #939e9d;
-  --rule: #2b3535;
-  --control-border: #6b7777;
-  --pen: #8ab4ff;
-  --pen-strong: #aeceff;
-  --pen-wash: #192d41;
-  --green-wash: #14281c;
-  --red-pen: #f3817f;
-  --margin-line: #944a4b;
-  --green-pen: #76cf8a;
-  --highlighter: #756208;
-  --sym-1: #02a5b3;  --sym-1-text: #44d4e2;
-  --sym-2: #c77609;  --sym-2-text: #f4ad67;
-  --sym-3: #9b56c2;  --sym-3-text: #e0a4ee;
-  --shadow-popover: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.45);
-}
 
 @media (prefers-reduced-motion: reduce) {
   :root {

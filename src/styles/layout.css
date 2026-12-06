@@ -1,7 +1,7 @@
 /*
  * Раскладка сайта: шапка, оглавление, урок с полями, галочка «знаю».
  * Перенесено из прототипа (prototype/assets/proto.css: «Шапка», «Кнопки», «Раскладка урока», «Адаптивность»).
- * Только токены. Режимы — атрибуты на <html>: data-theme, data-margins (их ставит инлайн-скрипт в <head>).
+ * Только токены. Режимы — атрибуты на <html>: data-margins (их ставит инлайн-скрипт в <head>).
  */
 @layer components {
   /* ───────── Пропуск навигации ───────── */
@@ -42,14 +42,6 @@
   .icon-button {
     display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-control);
     border: 1px solid var(--rule); background: var(--surface); color: var(--ink-2); cursor: pointer;
-  }
-  .icon-button:hover { color: var(--ink); border-color: var(--control-border); }
-  .theme-toggle .moon { display: none; }
-  :root[data-theme="dark"] .theme-toggle .sun { display: none; }
-  :root[data-theme="dark"] .theme-toggle .moon { display: block; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .theme-toggle .sun { display: none; }
-    :root:not([data-theme="light"]) .theme-toggle .moon { display: block; }
   }
 
   /* ───────── Кнопки ───────── */
@@ -101,7 +93,6 @@
     display: flex; align-items: center; gap: 4px; width: 100%; padding: 4px 8px 4px 0; border: 0; border-radius: var(--radius-control);
     background: none; color: var(--ink-2); font: inherit; font-weight: 500; text-align: left; cursor: pointer;
   }
-  .toc__part-head:hover { background: var(--surface); color: var(--ink); }
   .toc__part-head .n { margin-right: 4px; }
   .toc__chevron { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: var(--ink-3); }
   .toc__chevron .icon { width: 14px; height: 14px; transition: transform var(--duration-ui) var(--ease-out); }
@@ -112,14 +103,21 @@
   .toc ol > li { display: flex; flex-wrap: wrap; align-items: flex-start; }
   .toc ol > li > .know { margin-top: 3px; }
   .toc a { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px 6px 4px; border-radius: var(--radius-control); color: var(--ink-2); text-decoration: none; }
-  .toc a:hover { background: var(--surface); color: var(--ink); }
-  .toc a[aria-current="page"] { background: var(--pen-wash); color: var(--ink); font-weight: 500; }
-  .toc .n { flex: none; min-width: 2.6em; color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 400; }
-  .toc .sub { flex-basis: 100%; }
-  .toc .sub a { padding-left: calc(28px + 2.6em + 8px); font-size: 14px; }
-  /* текущий раздел — синяя черта вплотную к тексту, а не у края колонки */
+  /* текущий урок — только жирным, без фона; жирнее заголовков модулей (500), чтобы не слиться с ними */
+  .toc a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  /* --toc-n — ширина столбца номеров (Toc.astro, по самому длинному номеру курса) */
+  .toc .n { flex: none; min-width: var(--toc-n, 2.6em); color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 400; }
+  /* разделы урока — под его названием, на тонкой линии; отступ считается в шрифте оглавления, а не в шрифте ссылки */
+  .toc .sub { flex-basis: 100%; margin: 2px 0 var(--space-2) calc(28px + var(--toc-n, 2.6em) + 8px); border-left: 1px solid var(--rule); }
+  .toc .sub a { padding-left: var(--space-3); font-size: 14px; color: var(--ink-3); border-radius: 0 var(--radius-control) var(--radius-control) 0; }
+  /* текущий раздел — синяя черта прямо на линии */
   .toc .sub a[aria-current="location"] { position: relative; color: var(--pen); }
-  .toc .sub a[aria-current="location"]::before { content: ""; position: absolute; left: calc(28px + 2.6em); top: 5px; bottom: 5px; width: 2px; background: var(--pen); }
+  .toc .sub a[aria-current="location"]::before { content: ""; position: absolute; left: -1px; top: 5px; bottom: 5px; width: 2px; background: var(--pen); }
+  /* подсветка наведения — только там, где есть мышь: на телефоне она залипает после касания */
+  @media (hover: hover) {
+    .toc__part-head:hover, .toc a:hover { background: var(--surface); color: var(--ink); }
+    .icon-button:hover { color: var(--ink); border-color: var(--control-border); }
+  }
   .toc__hint { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 var(--space-3); padding: 0 8px var(--space-3) 4px; border-bottom: 1px solid var(--rule); font-size: 13px; line-height: 1.4; color: var(--ink-3); }
   .status { width: 14px; height: 14px; flex: none; margin-top: 2px; }
   .status--passed { color: var(--green-pen); }

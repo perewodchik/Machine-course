@@ -27,15 +27,12 @@ function vars(body: string): TokenMap {
 export interface Themes {
   light: TokenMap;
   dark: TokenMap;
-  /** Блок тёмной темы для системной настройки (должен совпадать с блоком переключателя). */
-  darkSystem: TokenMap;
 }
 
 export function readTokens(css: string = tokensCss): Themes {
   const light = vars(block(css, ":root {"));
-  const darkSystem = vars(block(block(css, "@media (prefers-color-scheme: dark)"), ':root:not([data-theme="light"])'));
-  const darkToggle = vars(block(css, ':root[data-theme="dark"] {'));
-  return { light, dark: { ...light, ...darkToggle }, darkSystem };
+  const dark = vars(block(block(css, "@media (prefers-color-scheme: dark)"), ":root {"));
+  return { light, dark: { ...light, ...dark } };
 }
 
 /** Значение токена с разворотом var(--x). */

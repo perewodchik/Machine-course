@@ -1,5 +1,5 @@
-// Поведение раскладки без фреймворка: тема, поля и заметки, выдвижное оглавление, раскрытие модулей.
-// Начальные data-theme и data-margins ставит инлайн-скрипт в <head> (BaseLayout), здесь — только переключение.
+// Поведение раскладки без фреймворка: поля и заметки, выдвижное оглавление, раскрытие модулей.
+// Начальный data-margins ставит инлайн-скрипт в <head> (BaseLayout), здесь — только переключение. Тема — системная, без кнопки.
 
 const root = document.documentElement;
 
@@ -11,23 +11,6 @@ function store(key: string, value: string): void {
   }
 }
 
-function isDark(): boolean {
-  return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-}
-
-function initTheme(): void {
-  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
-  const sync = () => buttons.forEach((b) => b.setAttribute("aria-pressed", String(isDark())));
-  buttons.forEach((b) =>
-    b.addEventListener("click", () => {
-      root.dataset.theme = isDark() ? "light" : "dark";
-      store("theme", root.dataset.theme);
-      sync();
-    }),
-  );
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
-  sync();
-}
 
 /* Поля: показать или скрыть. В свёрнутом режиме подпись заметки — кнопка раскрытия. */
 function initMargins(): void {
@@ -128,6 +111,5 @@ function initToc(): void {
   revealCurrent();
 }
 
-initTheme();
 initMargins();
 initToc();

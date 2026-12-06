@@ -17,6 +17,13 @@
 
 ---
 
+### 2026-12-06 — Тема только системная, оглавление на телефоне — готова
+- **Сделано:** кнопка темы убрана (решение пользователя): тёмная тема — один блок `@media (prefers-color-scheme: dark)` в tokens.css, без `data-theme` и `localStorage`. Оглавление: столбец номеров по самому длинному номеру курса (`--toc-n`: 2em у «1.1», 2.6em у «III.13»); разделы урока — на линии под названием урока, текущий — синей чертой на ней; подсветка наведения — только `@media (hover: hover)` (на телефоне залипала); текущий урок — жирным 600 без фона (просьба пользователя).
+- **Файлы:** src/design-system/tokens/{tokens.css,read.ts}; src/layouts/BaseLayout.astro; src/client/layout.ts; src/components/layout/{SiteHeader,Toc}.astro; src/styles/layout.css; тесты тем — через `emulateMedia`.
+- **Проверка:** lint, check, Vitest 908 passed; e2e layout, know, pedagogy, lesson-v1, ml-basics-review (axe, обе темы); скриншоты 390 и 1440, обе темы; контраст разделов --ink-3 на --paper-2: 4.8 и 6.8.
+- **Следующий шаг:** —
+- **Вопросы пользователю:** —
+
 ### 2026-12-04 — Пилоты отменены, деплой подтверждён, CI снова зелёный — готова
 - **Сделано:** S2.14 → `[-]` (новый статус «отменена»), пилот из S7.07 и «Сейчас» убран — курс для личного пользования (решение пользователя). Деплой: «Workers Builds» на `main` (24075c8) зелёная. e2e: три теста ждали значения до S7.11/S7.13 («Около 50» → «Около 125 минут», «52 уроков» → «52 обязательных», полное имя курса → «Основы ML»). Еженедельная проверка: ncu поднимал pyodide 314.0.7 → 314.0.8, а версия закреплена в `src/python/version.ts` — `--reject pyodide`.
 - **Файлы:** docs/implementation/PLAN.md, README.md; scripts/check_consistency.py; tests/e2e/{know,lesson-v1,pedagogy}.spec.ts; .github/workflows/weekly.yml.

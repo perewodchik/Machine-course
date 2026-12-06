@@ -14,8 +14,10 @@ interface Props {
   headings?: TocHeading[];
 }
 const { course, current, headings = [] } = Astro.props;
+// ширина столбца номеров — по самому длинному номеру курса: «III.13» у математики — 2.6em, «1.1» у курсов ML — 2em
+const longest = Math.max(...course.modules.flatMap((m) => [String(m.number), ...m.lessons.map((l) => String(l.number))]).map((n) => n.length));
 ---
-<nav class="toc" id="toc" aria-label="Оглавление курса">
+<nav class="toc" id="toc" aria-label="Оглавление курса" style={`--toc-n: ${longest <= 3 ? 2 : 2.6}em`}>
   <p class="toc__hint"><CheckMark class="status status--passed" />Отметьте урок, если знаете тему. Отметку можно снять.</p>
   {course.modules.map((m) => {
     const open = m.lessons.some((l) => l.key === current);

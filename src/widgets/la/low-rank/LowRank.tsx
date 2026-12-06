@@ -10,17 +10,14 @@ export interface LowRankProps {
   k?: number;
 }
 
-/** Тема могла смениться (кнопка в шапке или системная): счётчик, по которому картинки перерисовываются. */
+/** Системная тема могла смениться: счётчик, по которому картинки перерисовываются. */
 function useThemeTick(): number {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     const bump = () => setTick((t) => t + 1);
-    const obs = new MutationObserver(bump);
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     mq.addEventListener("change", bump);
     return () => {
-      obs.disconnect();
       mq.removeEventListener("change", bump);
     };
   }, []);

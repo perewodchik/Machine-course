@@ -24,7 +24,7 @@ for (const url of PAGES) {
   for (const theme of ["light", "dark"] as const) {
     test(`${url} — ${theme}: axe, нет горизонтальной прокрутки`, async ({ page }) => {
       test.setTimeout(60_000);
-      await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+      await page.emulateMedia({ colorScheme: theme });
       await page.goto(url);
       // острова client:visible оживают при прокрутке: проходим страницу целиком, затем ждём гидратации
       const height = await page.evaluate(() => document.body.scrollHeight);
