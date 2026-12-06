@@ -18,7 +18,7 @@
 ---
 
 ### 2026-12-06 — Тема только системная, оглавление на телефоне — готова
-- **Сделано:** кнопка темы убрана (решение пользователя): тёмная тема — один блок `@media (prefers-color-scheme: dark)` в tokens.css, без `data-theme` и `localStorage`. Оглавление: столбец номеров по самому длинному номеру курса (`--toc-n`: 2em у «1.1», 2.6em у «III.13»); разделы урока — на линии под названием урока, текущий — синей чертой на ней; подсветка наведения — только `@media (hover: hover)` (на телефоне залипала).
+- **Сделано:** кнопка темы убрана (решение пользователя): тёмная тема — один блок `@media (prefers-color-scheme: dark)` в tokens.css, без `data-theme` и `localStorage`. Оглавление: столбец номеров по самому длинному номеру курса (`--toc-n`: 2em у «1.1», 2.6em у «III.13»); разделы урока — на линии под названием урока, текущий — синей чертой на ней; подсветка наведения — только `@media (hover: hover)` (на телефоне залипала); текущий урок — жирным 600 без фона (просьба пользователя).
 - **Файлы:** src/design-system/tokens/{tokens.css,read.ts}; src/layouts/BaseLayout.astro; src/client/layout.ts; src/components/layout/{SiteHeader,Toc}.astro; src/styles/layout.css; тесты тем — через `emulateMedia`.
 - **Проверка:** lint, check, Vitest 908 passed; e2e layout, know, pedagogy, lesson-v1, ml-basics-review (axe, обе темы); скриншоты 390 и 1440, обе темы; контраст разделов --ink-3 на --paper-2: 4.8 и 6.8.
 - **Следующий шаг:** —

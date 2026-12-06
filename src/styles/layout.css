@@ -103,7 +103,8 @@
   .toc ol > li { display: flex; flex-wrap: wrap; align-items: flex-start; }
   .toc ol > li > .know { margin-top: 3px; }
   .toc a { flex: 1; min-width: 0; display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px 6px 4px; border-radius: var(--radius-control); color: var(--ink-2); text-decoration: none; }
-  .toc a[aria-current="page"] { background: var(--pen-wash); color: var(--ink); font-weight: 500; }
+  /* текущий урок — только жирным, без фона; жирнее заголовков модулей (500), чтобы не слиться с ними */
+  .toc a[aria-current="page"] { color: var(--ink); font-weight: 600; }
   /* --toc-n — ширина столбца номеров (Toc.astro, по самому длинному номеру курса) */
   .toc .n { flex: none; min-width: var(--toc-n, 2.6em); color: var(--ink-3); font-variant-numeric: tabular-nums; font-weight: 400; }
   /* разделы урока — под его названием, на тонкой линии; отступ считается в шрифте оглавления, а не в шрифте ссылки */
